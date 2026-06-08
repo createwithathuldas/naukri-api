@@ -1,0 +1,8 @@
+namespace NaukriClone.Api.Enums;
+
+public enum WorkMode
+{
+    OnSite = 0,
+    Remote = 1,
+    Hybrid = 2
+}

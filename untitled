@@ -1,0 +1,62 @@
+The **Naukri Clone .NET Web API** is set up at `/home/athul-das/Naukri` with the structure you asked for. It implements all **62 endpoints** from your spec.
+
+## Project layout
+
+```
+NaukriClone.Api/
+├── Controllers/     # 11 controllers (Auth, User, Jobs, Applications, Contests, Prepare, Resume, Recruiter×3, Admin)
+├── Data/            # ApplicationDbContext + DbSeeder
+├── DTOs/            # Request/response records per domain
+├── Enums/           # WorkStatus, JobType, ApplicationStatus, etc.
+├── Extensions/      # JWT claims helpers
+├── Helpers/         # JSON + external ID utilities
+├── Middleware/      # Global exception handler
+├── Models/          # 22 EF Core entities
+└── Services/        # JwtService, AuthService, JobService, etc.
+```
+
+## Features covered
+
+| Area | Highlights |
+|------|------------|
+| **Auth** | Register, login, OTP, Google (stub), forgot/reset password, logout |
+| **Profile** | View/edit, photo/resume upload, 86% completion, performance metrics |
+| **Jobs** | Search, categories, recommended tabs, apply, save, alerts |
+| **Applications** | List, detail, invites, status summary, withdraw |
+| **Contests** | CodeQuezt/DataQuezt list, enroll, results, completed |
+| **Prepare** | Rolesense, NCAT, Expert Speak, Interview Q&A, Career Guidance |
+| **Resume** | Templates, generate, download |
+| **Recruiter** | Register/login, post/manage jobs, applicant pipeline, dashboard |
+| **Admin** | User mgmt, job moderation, analytics |
+
+## Run locally
+
+Install [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then:
+
+```bash
+cd /home/athul-das/Naukri/NaukriClone.Api
+dotnet restore
+dotnet run
+```
+
+Swagger UI: `https://localhost:5001/swagger`
+
+## Seed accounts
+
+| Role | Email | Password |
+|------|-------|----------|
+| Job Seeker | `athul@example.com` | `Secret@123` |
+| Recruiter | `ravi@techcorp.com` | `Recruiter@123` |
+| Admin | `admin@naukriclone.com` | `Admin@123` |
+
+## Tech stack
+
+- **ASP.NET Core 8** Web API  
+- **EF Core + SQLite** (auto-created on first run)  
+- **JWT Bearer** auth with role-based access (`user`, `recruiter`, `admin`)  
+- **BCrypt** password hashing  
+- **Swagger** with Bearer token support  
+
+Your endpoint reference is copied to `docs/API_ENDPOINTS.md`.
+
+**Note:** The .NET SDK wasn’t available in this environment, so the project wasn’t built here. After installing the SDK locally, run `dotnet build` to verify. OTP returns the code in the response for development; Google login is a stub until you wire real OAuth.
